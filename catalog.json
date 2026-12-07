@@ -5,7 +5,29 @@
         "subtitle":  "Полноэкранный LCD | 5 слотов | RU/EN",
         "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/retro_lcd_v4.png",
         "apkUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/retro_lcd_v4.apk",
-        "token":  "o/YBrnxfPmEr8LmEt9RYUbqk4yGtgOxUtew62JVUxXI=:MS4wLjA="
+        "token":  "o/YBrnxfPmEr8LmEt9RYUbqk4yGtgOxUtew62JVUxXI=:MS4wLjA=",
+        "variants":  [
+                         {
+                             "name":  "Классика",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/retro_lcd_0.png"
+                         },
+                         {
+                             "name":  "EL Бирюза",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/retro_lcd_1.png"
+                         },
+                         {
+                             "name":  "Янтарь",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/retro_lcd_2.png"
+                         },
+                         {
+                             "name":  "OLED Тёмный",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/retro_lcd_3.png"
+                         },
+                         {
+                             "name":  "AOD",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/retro_lcd_4.png"
+                         }
+                     ]
     },
     {
         "id":  "elektronika",
@@ -13,6 +35,32 @@
         "subtitle":  "6 цветовых схем | Живые ПН-ВС | 4 слота",
         "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/elektronika.png",
         "apkUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/elektronika.apk",
-        "token":  "IY309bPHwSBmfszagYWVmyNz+MXIfQmGZbkxl0aXAkA=:MS4wLjA="
+        "token":  "IY309bPHwSBmfszagYWVmyNz+MXIfQmGZbkxl0aXAkA=:MS4wLjA=",
+        "variants":  [
+                         {
+                             "name":  "Оригинал",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_0.png"
+                         },
+                         {
+                             "name":  "Олива",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_1.png"
+                         },
+                         {
+                             "name":  "Янтарь",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_2.png"
+                         },
+                         {
+                             "name":  "Бирюза EL",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_3.png"
+                         },
+                         {
+                             "name":  "Рубин",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_4.png"
+                         },
+                         {
+                             "name":  "Титан",
+                             "previewUrl":  "https://raw.githubusercontent.com/valdes1302/chronoforge-faces/main/previews/elektronika_5.png"
+                         }
+                     ]
     }
 ]
