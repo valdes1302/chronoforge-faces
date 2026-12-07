@@ -1,11 +1,12 @@
 <div align="center">
+  
 # ChronoForge
 
-**Коллекция ретро-циферблатов и удобный каталог для смарт-часов на Wear OS 6+**
+**Коллекция циферблатов для смарт-часов на Wear OS**
 
-Протестировано на **OnePlus Watch 4** • Подходит для любых круглых часов на **Wear OS 6**
+Протестировано на **OnePlus Watch 4**
 
-[Latest Release](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest)
+[Release](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest)
 
 </div>
 
@@ -23,7 +24,7 @@
 
 ### Retro LCD Full
 
-Полноэкранный ретро-циферблат с кастомным 7-сегментным шрифтом (полная кириллица + латиница), крупным временем, ручным выбором языка дня недели (**RU / EN / Авто**), 4 темами LCD + экономичным AOD и **5 настраиваемыми слотами виджетов**.
+Полноэкранный ретро-циферблат с кастомным 7-сегментным шрифтом (полная кириллица + латиница), крупным временем, ручным выбором языка (**RU / EN / Авто**), 4 темами LCD + экономичным AOD и **5 настраиваемыми слотами виджетов**.
 
 <div align="center">
 <img src="docs/showcase_retro_lcd.png" alt="Retro LCD Full Preview" width="820" />
@@ -41,7 +42,7 @@
 
 ### Шаг 1. Скачай оба APK
 
-Перейди в раздел [**Releases (Последний релиз)**](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest) и скачай на смартфон два файла:
+Перейди в раздел [**Releases**](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest) и скачай на смартфон два файла:
 
 * `ChronoForge-phone.apk` — каталог для смартфона.
 
@@ -51,7 +52,7 @@
 
 Открой скачанный `ChronoForge-phone.apk` и установи как обычное приложение (разрешив установку из неизвестных источников при запросе).
 
-### Шаг 3. Установи на часы (Wear OS 6)
+### Шаг 3. Установи на часы (Wear OS)
 
 1. На часах открой **Настройки → О часах → Версия** и нажми 7 раз на **Номер сборки** (включится режим разработчика).
 
