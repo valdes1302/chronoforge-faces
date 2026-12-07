@@ -6,7 +6,7 @@
 
 Протестировано на **OnePlus Watch 4**
 
-[Release](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest)
+[Release](https://github.com/valdes1302/chronoforge-faces/releases/latest)
 
 </div>
 
@@ -42,7 +42,7 @@
 
 ### Шаг 1. Скачай оба APK
 
-Перейди в раздел [**Releases**](https://www.google.com/search?q=https://github.com/valdes1302/chronoforge-faces/releases/latest) и скачай на смартфон два файла:
+Перейди в раздел [**Releases**](https://github.com/valdes1302/chronoforge-faces/releases/latest) и скачай на смартфон два файла:
 
 * `ChronoForge-phone.apk` — каталог для смартфона.
 
