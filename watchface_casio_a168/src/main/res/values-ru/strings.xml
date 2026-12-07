@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Ретро LCD Полный</string>
+    <string name="lcd_theme_label">Тема LCD</string>
+    <string name="theme_classic">Классика LCD</string>
+    <string name="theme_illuminator">EL Подсветка</string>
+    <string name="theme_amber">Янтарная ночь</string>
+    <string name="theme_stealth">OLED Тёмный</string>
+    <string name="lang_label">Язык дня недели</string>
+    <string name="lang_auto">Как в системе</string>
+    <string name="lang_ru">Русский (RU)</string>
+    <string name="lang_en">Английский (EN)</string>
+    <string name="comp_left_name">Левый слот</string>
+    <string name="comp_center_name">Центральный слот</string>
+    <string name="comp_right_name">Правый слот</string>
+    <string name="comp_top_name">Верхний доп. слот</string>
+    <string name="comp_bottom_name">Нижний доп. слот</string>
+</resources>

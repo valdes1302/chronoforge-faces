@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Retro LCD Full</string>
+    <string name="lcd_theme_label">LCD Theme</string>
+    <string name="theme_classic">Classic LCD</string>
+    <string name="theme_illuminator">EL Illuminator</string>
+    <string name="theme_amber">Amber Night</string>
+    <string name="theme_stealth">OLED Stealth</string>
+    <string name="lang_label">Day Language</string>
+    <string name="lang_auto">System</string>
+    <string name="lang_ru">Russian (RU)</string>
+    <string name="lang_en">English (EN)</string>
+    <string name="comp_left_name">Left Slot</string>
+    <string name="comp_center_name">Center Slot</string>
+    <string name="comp_right_name">Right Slot</string>
+    <string name="comp_top_name">Top Extra Slot</string>
+    <string name="comp_bottom_name">Bottom Extra Slot</string>
+</resources>

@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="466" height="466" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+
+    <UserConfigurations>
+        <ColorConfiguration id="lcdTheme" displayName="lcd_theme_label" defaultValue="0">
+            <ColorOption id="0" displayName="theme_classic" colors="#FFA6B196 #FF141914 #1C141914" />
+            <ColorOption id="1" displayName="theme_illuminator" colors="#FF1FE3C6 #FF06201C #1A06201C" />
+            <ColorOption id="2" displayName="theme_amber" colors="#FF1C1508 #FFFFB300 #1EFFB300" />
+            <ColorOption id="3" displayName="theme_stealth" colors="#FF0B0E11 #FFD8F3DC #1AD8F3DC" />
+        </ColorConfiguration>
+
+        <ListConfiguration id="langMode" displayName="lang_label" defaultValue="0">
+            <ListOption id="0" displayName="lang_auto" />
+            <ListOption id="1" displayName="lang_ru" />
+            <ListOption id="2" displayName="lang_en" />
+        </ListConfiguration>
+    </UserConfigurations>
+
+    <Scene backgroundColor="#FF000000">
+        <!-- ===================== ACTIVE MODE ===================== -->
+        <Group name="active_face" x="0" y="0" width="466" height="466">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+
+            <PartImage x="0" y="0" width="466" height="466">
+                <Image resource="bg_frame" />
+            </PartImage>
+
+            <PartImage x="10" y="10" width="446" height="446" tintColor="[CONFIGURATION.lcdTheme.0]">
+                <Image resource="lcd_panel" />
+            </PartImage>
+
+            <PartText x="52" y="156" width="276" height="104">
+                <Text align="END">
+                    <Font family="casio_7seg" size="96" color="[CONFIGURATION.lcdTheme.2]">88:88</Font>
+                </Text>
+            </PartText>
+            <PartText x="338" y="194" width="76" height="60">
+                <Text align="START">
+                    <Font family="casio_7seg" size="54" color="[CONFIGURATION.lcdTheme.2]">88</Font>
+                </Text>
+            </PartText>
+
+            <PartImage x="102" y="94" width="28" height="16" tintColor="[CONFIGURATION.lcdTheme.1]">
+                <Image resource="ic_bat" />
+            </PartImage>
+            <PartText x="136" y="84" width="110" height="36">
+                <Text align="START">
+                    <Font family="casio_7seg" size="30" color="[CONFIGURATION.lcdTheme.1]">
+                        <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+
+            <ListConfiguration id="langMode">
+                <ListOption id="0">
+                    <PartText x="210" y="84" width="154" height="36">
+                        <Text align="END">
+                            <Font family="casio_7seg" size="30" color="[CONFIGURATION.lcdTheme.1]">
+                                <Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+                <ListOption id="1">
+                    <PartText x="210" y="84" width="154" height="36">
+                        <Text align="END">
+                            <Font family="casio_7seg" size="30" color="[CONFIGURATION.lcdTheme.1]">
+                                <Template>%s %s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;ВС&quot; : ([DAY_OF_WEEK] == 2 ? &quot;ПН&quot; : ([DAY_OF_WEEK] == 3 ? &quot;ВТ&quot; : ([DAY_OF_WEEK] == 4 ? &quot;СР&quot; : ([DAY_OF_WEEK] == 5 ? &quot;ЧТ&quot; : ([DAY_OF_WEEK] == 6 ? &quot;ПТ&quot; : &quot;СБ&quot;)))))" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+                <ListOption id="2">
+                    <PartText x="210" y="84" width="154" height="36">
+                        <Text align="END">
+                            <Font family="casio_7seg" size="30" color="[CONFIGURATION.lcdTheme.1]">
+                                <Template>%s %s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;SU&quot; : ([DAY_OF_WEEK] == 2 ? &quot;MO&quot; : ([DAY_OF_WEEK] == 3 ? &quot;TU&quot; : ([DAY_OF_WEEK] == 4 ? &quot;WE&quot; : ([DAY_OF_WEEK] == 5 ? &quot;TH&quot; : ([DAY_OF_WEEK] == 6 ? &quot;FR&quot; : &quot;SA&quot;)))))" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+            </ListConfiguration>
+
+            <DigitalClock x="52" y="156" width="276" height="104">
+                <TimeText x="0" y="0" width="276" height="104" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="END">
+                    <Font family="casio_7seg" size="96" color="[CONFIGURATION.lcdTheme.1]" />
+                </TimeText>
+            </DigitalClock>
+            <DigitalClock x="338" y="194" width="76" height="60">
+                <TimeText x="0" y="0" width="76" height="60" format="ss" align="START">
+                    <Font family="casio_7seg" size="54" color="[CONFIGURATION.lcdTheme.1]" />
+                </TimeText>
+            </DigitalClock>
+
+            <PartImage x="10" y="10" width="446" height="446">
+                <Image resource="lcd_bezel_overlay" />
+            </PartImage>
+        </Group>
+
+        <!-- ===================== 3 ОСНОВНЫХ СЛОТА (АВТО-ЦЕНТРИРОВАНИЕ) ===================== -->
+        <ComplicationSlot
+            x="58" y="284" width="108" height="88"
+            slotId="1"
+            displayName="comp_left_name"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="108" height="88" />
+            <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_steps" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="30" width="108" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="108" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_steps" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="46" width="108" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_steps" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="30" width="108" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="108" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_steps" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="46" width="108" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+        </ComplicationSlot>
+        <ComplicationSlot
+            x="176" y="284" width="114" height="88"
+            slotId="2"
+            displayName="comp_center_name"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="114" height="88" />
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="46" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="46" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_heart" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="30" width="114" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="114" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="45" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="45" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_heart" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="46" width="114" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="46" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="46" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_heart" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="30" width="114" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="114" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <Condition>
+                            <Expressions>
+                                <Expression name="hasIcon">[COMPLICATION.MONOCHROMATIC_IMAGE] != null</Expression>
+                            </Expressions>
+                            <Compare expression="hasIcon">
+                                <PartImage x="45" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                                </PartImage>
+                            </Compare>
+                            <Default>
+                                <PartImage x="45" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                                    <Image resource="ic_heart" />
+                                </PartImage>
+                            </Default>
+                        </Condition>
+                        <PartText x="0" y="46" width="114" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+        </ComplicationSlot>
+        <ComplicationSlot
+            x="300" y="284" width="108" height="88"
+            slotId="3"
+            displayName="comp_right_name"
+            supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="108" height="88" />
+            <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT" />
+            <Complication type="SHORT_TEXT">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="0" y="30" width="108" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="108" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="0" y="46" width="108" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <Condition>
+                    <Expressions>
+                        <Expression name="hasTitle">[COMPLICATION.TITLE] != null</Expression>
+                    </Expressions>
+                    <Compare expression="hasTitle">
+                        <!-- 3-row layout when provider sends title -->
+                        <PartImage x="43" y="4" width="22" height="22" tintColor="[CONFIGURATION.lcdTheme.1]">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="0" y="30" width="108" height="30">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="24" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                        <PartText x="0" y="62" width="108" height="18">
+                            <Text align="CENTER">
+                                <Font family="SYNC_TO_DEVICE" size="11" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TITLE]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Compare>
+                    <Default>
+                        <!-- Vertically centered 2-row layout when provider sends only icon + value -->
+                        <PartImage x="42" y="14" width="24" height="24" tintColor="[CONFIGURATION.lcdTheme.1]">
+                            <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+                        </PartImage>
+                        <PartText x="0" y="46" width="108" height="32">
+                            <Text align="CENTER">
+                                <Font family="casio_7seg" size="26" color="[CONFIGURATION.lcdTheme.1]">
+                                    <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                                </Font>
+                            </Text>
+                        </PartText>
+                    </Default>
+                </Condition>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ===================== 2 ДОП. ОПЦИОНАЛЬНЫХ СЛОТА (ВЕРХ И НИЗ, ПУСТЫЕ ПО УМОЛЧАНИЮ) ===================== -->
+        <ComplicationSlot
+            x="145" y="30" width="176" height="42"
+            slotId="4"
+            displayName="comp_top_name"
+            supportedTypes="SHORT_TEXT LONG_TEXT RANGED_VALUE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="176" height="42" />
+            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="8" width="176" height="26">
+                    <Text align="CENTER">
+                        <Font family="casio_7seg" size="22" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="8" width="176" height="26">
+                    <Text align="CENTER">
+                        <Font family="casio_7seg" size="22" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="LONG_TEXT">
+                <PartText x="0" y="10" width="176" height="22">
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+        <ComplicationSlot
+            x="145" y="390" width="176" height="42"
+            slotId="5"
+            displayName="comp_bottom_name"
+            supportedTypes="SHORT_TEXT LONG_TEXT RANGED_VALUE EMPTY"
+            isCustomizable="TRUE">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <BoundingBox x="0" y="0" width="176" height="42" />
+            <DefaultProviderPolicy defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY" />
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="8" width="176" height="26">
+                    <Text align="CENTER">
+                        <Font family="casio_7seg" size="22" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="0" y="8" width="176" height="26">
+                    <Text align="CENTER">
+                        <Font family="casio_7seg" size="22" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="LONG_TEXT">
+                <PartText x="0" y="10" width="176" height="22">
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="14" weight="BOLD" color="[CONFIGURATION.lcdTheme.1]">
+                            <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- ===================== AMBIENT / AOD MODE ===================== -->
+        <Group name="ambient_face" x="0" y="0" width="466" height="466" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255" />
+
+            <ListConfiguration id="langMode">
+                <ListOption id="0">
+                    <PartText x="83" y="148" width="300" height="36">
+                        <Text align="CENTER">
+                            <Font family="casio_7seg" size="30" color="#FF7A9E7E">
+                                <Template>%s  %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+                <ListOption id="1">
+                    <PartText x="83" y="148" width="300" height="36">
+                        <Text align="CENTER">
+                            <Font family="casio_7seg" size="30" color="#FF7A9E7E">
+                                <Template>%s  %s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;ВС&quot; : ([DAY_OF_WEEK] == 2 ? &quot;ПН&quot; : ([DAY_OF_WEEK] == 3 ? &quot;ВТ&quot; : ([DAY_OF_WEEK] == 4 ? &quot;СР&quot; : ([DAY_OF_WEEK] == 5 ? &quot;ЧТ&quot; : ([DAY_OF_WEEK] == 6 ? &quot;ПТ&quot; : &quot;СБ&quot;)))))" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+                <ListOption id="2">
+                    <PartText x="83" y="148" width="300" height="36">
+                        <Text align="CENTER">
+                            <Font family="casio_7seg" size="30" color="#FF7A9E7E">
+                                <Template>%s  %s<Parameter expression="[DAY_OF_WEEK] == 1 ? &quot;SU&quot; : ([DAY_OF_WEEK] == 2 ? &quot;MO&quot; : ([DAY_OF_WEEK] == 3 ? &quot;TU&quot; : ([DAY_OF_WEEK] == 4 ? &quot;WE&quot; : ([DAY_OF_WEEK] == 5 ? &quot;TH&quot; : ([DAY_OF_WEEK] == 6 ? &quot;FR&quot; : &quot;SA&quot;)))))" /><Parameter expression="[DAY_Z]" /></Template>
+                            </Font>
+                        </Text>
+                    </PartText>
+                </ListOption>
+            </ListConfiguration>
+
+            <DigitalClock x="48" y="186" width="370" height="104">
+                <TimeText x="0" y="0" width="370" height="104" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                    <Font family="casio_7seg" size="96" color="#FF7A9E7E" />
+                </TimeText>
+            </DigitalClock>
+
+            <PartText x="83" y="298" width="300" height="32">
+                <Text align="CENTER">
+                    <Font family="casio_7seg" size="24" color="#AA7A9E7E">
+                        <Template>%s%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+    </Scene>
+</WatchFace>

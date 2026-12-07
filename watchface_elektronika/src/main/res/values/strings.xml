@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Elektronika Retro</string>
+    <string name="color_theme_label">Color Scheme</string>
+    <string name="theme_sand">Original Sand</string>
+    <string name="theme_olive">Tactical Olive</string>
+    <string name="theme_amber">Amber Night</string>
+    <string name="theme_cyan">Cyan EL</string>
+    <string name="theme_crimson">Crimson Dark</string>
+    <string name="theme_titanium">Titanium OLED</string>
+    <string name="slot_top_temp">Top Weather / Temp</string>
+    <string name="slot_top_left">Upper Left Widget</string>
+    <string name="slot_top_right">Upper Right Widget</string>
+    <string name="slot_bottom_right">Lower Right Widget</string>
+</resources>

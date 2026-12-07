@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Электроника Ретро</string>
+    <string name="color_theme_label">Цветовая схема</string>
+    <string name="theme_sand">Оригинал (Песок)</string>
+    <string name="theme_olive">Олива (Тактика)</string>
+    <string name="theme_amber">Янтарь (Ночь)</string>
+    <string name="theme_cyan">Бирюза EL</string>
+    <string name="theme_crimson">Рубин (Тёмный)</string>
+    <string name="theme_titanium">Титан (OLED)</string>
+    <string name="slot_top_temp">Верх (Погода / °C)</string>
+    <string name="slot_top_left">Верх слева (Условия)</string>
+    <string name="slot_top_right">Верх справа (Давление)</string>
+    <string name="slot_bottom_right">Низ справа (Доп.)</string>
+</resources>

@@ -1,0 +1,14 @@
+# Gradle & Android build artifacts
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.cxx/
+*.hprof
+
+# Keep root published watch face APKs & previews for ChronoForge catalog!
+!*.apk
+!*.png
+!catalog.json
