@@ -12,3 +12,6 @@ captures/
 !*.apk
 !*.png
 !catalog.json
+
+# Generated files with tokens (must never be committed)
+*.generated.json

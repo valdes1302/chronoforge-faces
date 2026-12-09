@@ -1,12 +1,28 @@
-﻿# ChronoForge 1-Click Publisher (with Theme Variant Previews)
+# ChronoForge 1-Click Publisher (with Theme Variant Previews)
 $ErrorActionPreference = "Stop"
 
 $GithubUser = "valdes1302"
 $GithubRepo = "chronoforge-faces"
 $HubPackage = "com.vlad.watchfacehub"
-$ValidatorJar = "C:\Users\korostelevv.CENTAURA\Desktop\My soft\Watch\validator-push-cli-1.1.0-alpha01.jar"
 $Root = $PSScriptRoot
 $RawBase = "https://raw.githubusercontent.com/$GithubUser/$GithubRepo/main"
+
+# --- Поиск validator-jar: сначала в корне проекта, потом в папке выше (без личных путей) ---
+$JarName = "validator-push-cli-1.1.0-alpha01.jar"
+$ValidatorJar = @((Join-Path $Root $JarName), (Join-Path (Split-Path $Root -Parent) $JarName)) |
+    Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $ValidatorJar) {
+    throw "Не найден $JarName. Положи его в корень проекта или в папку выше."
+}
+
+# --- Поиск java: из PATH, иначе из Android Studio JBR (стандартное место установки) ---
+$JavaExe = (Get-Command java -ErrorAction SilentlyContinue).Source
+if (-not $JavaExe) {
+    $JavaExe = "C:\Program Files\Android\Android Studio\jbr\bin\java.exe"
+}
+if (-not (Test-Path $JavaExe)) {
+    throw "Java не найдена ни в PATH, ни в Android Studio JBR. Установи JDK или укажи путь вручную."
+}
 
 $Faces = @(
     @{
@@ -41,6 +57,7 @@ $Faces = @(
 )
 
 $Catalog = @()
+$Artifacts = @("catalog.json", "README.md")
 
 foreach ($f in $Faces) {
     $modPath = Join-Path $Root $f.Module
@@ -55,7 +72,7 @@ foreach ($f in $Faces) {
     }
 
     Write-Host "Проверяю $($f.Module)..." -ForegroundColor Cyan
-    $out = java -jar "$ValidatorJar" --apk_path="$($apkFile.FullName)" --package_name=$HubPackage 2>&1 | Out-String
+    $out = & $JavaExe -jar "$ValidatorJar" --apk_path="$($apkFile.FullName)" --package_name=$HubPackage 2>&1 | Out-String
     $m = [regex]::Match($out, "generated token:\s*(\S+)")
     if (-not $m.Success) {
         Write-Host $out -ForegroundColor Red
@@ -67,9 +84,11 @@ foreach ($f in $Faces) {
     $pngName = "$($f.OutName).png"
     Copy-Item $apkFile.FullName (Join-Path $Root $apkName) -Force
 
+    $Artifacts += $apkName
     $prevSrc = Join-Path $modPath "src\main\res\drawable\preview.png"
     if (Test-Path $prevSrc) {
         Copy-Item $prevSrc (Join-Path $Root $pngName) -Force
+        $Artifacts += $pngName
     }
 
     $vList = @()
@@ -99,8 +118,12 @@ $json = ConvertTo-Json -InputObject @($Catalog) -Depth 5
 
 Write-Host "`nОтправляю на GitHub..." -ForegroundColor Cyan
 Push-Location $Root
-git add -A
-git commit -m "Update ChronoForge catalog and previews ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))"
-git push -u origin main
+git add @Artifacts previews/ docs/
+git commit -m "Update ChronoForge catalog and previews ($(Get-Date -Format 'yyyy-MM-dd HH:mm'))" | Out-Null
+if ($LASTEXITCODE -eq 0) {
+    git push -u origin main
+} else {
+    Write-Host "Нечего коммитить — каталог уже актуален." -ForegroundColor Yellow
+}
 Pop-Location
 Write-Host "`nГотово! Нажми Обновить в ChronoForge на телефоне." -ForegroundColor Green
